@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Policy Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        form {
+            width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        input[type="text"], input[type="date"], textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .success-popup {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            margin-top: 20px;
+            text-align: center;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Hospital Policy Management</h2>
+
+    <!-- Add New Policy Form -->
+    <h3>Add New Policy</h3>
+    <form id="policyForm">
+        <label for="policy_title">Policy Title:</label>
+        <input type="text" id="policy_title" name="policy_title" required><br>
+
+        <label for="policy_description">Policy Description:</label>
+        <textarea id="policy_description" name="policy_description" rows="4" required></textarea><br>
+
+        <label for="effective_date">Effective Date:</label>
+        <input type="date" id="effective_date" name="effective_date" required><br>
+
+        <button type="button" onclick="addPolicy()">Add Policy</button>
+    </form>
+
+    <!-- Success Popup -->
+    <div class="success-popup" id="successPopup">
+        Policy added successfully!
+    </div>
+
+    <!-- Policy Table -->
+    <h3>Hospital Policies</h3>
+    <table id="policyTable">
+        <thead>
+            <tr>
+                <th>Policy Title</th>
+                <th>Policy Description</th>
+                <th>Effective Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Policies will be dynamically added here -->
+        </tbody>
+    </table>
+
+    <script>
+        const policies = [];
+
+        // Function to add a new policy
+        function addPolicy() {
+            const policyTitle = document.getElementById('policy_title').value;
+            const policyDescription = document.getElementById('policy_description').value;
+            const effectiveDate = document.getElementById('effective_date').value;
+
+            // Create a new policy object
+            const newPolicy = {
+                policyTitle,
+                policyDescription,
+                effectiveDate
+            };
+
+            // Add the new policy to the policies array
+            policies.push(newPolicy);
+
+            // Update the policy table
+            updatePolicyTable();
+
+            // Show success popup
+            showSuccessPopup();
+
+            // Reset the form
+            document.getElementById('policyForm').reset();
+        }
+
+        // Function to update the policy table
+        function updatePolicyTable() {
+            const tableBody = document.getElementById('policyTable').getElementsByTagName('tbody')[0];
+            tableBody.innerHTML = ''; // Clear the table before updating
+
+            // Loop through the policies array and add each policy to the table
+            policies.forEach((policy, index) => {
+                const row = tableBody.insertRow();
+                row.insertCell(0).textContent = policy.policyTitle;
+                row.insertCell(1).textContent = policy.policyDescription;
+                row.insertCell(2).textContent = policy.effectiveDate;
+
+                // Add delete button in the Action column
+                const actionCell = row.insertCell(3);
+                actionCell.innerHTML = `<button onclick="deletePolicy(${index})">Delete</button>`;
+            });
+        }
+
+        // Function to delete a policy
+        function deletePolicy(index) {
+            // Remove the policy from the policies array
+            policies.splice(index, 1);
+
+            // Update the policy table
+            updatePolicyTable();
+        }
+
+        // Function to show the success popup
+        function showSuccessPopup() {
+            const popup = document.getElementById('successPopup');
+            popup.style.display = 'block';
+
+            // Hide the popup after 3 seconds
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initial population of policy table (for demo purposes)
+        updatePolicyTable();
+    </script>
+
+</body>
+</html>

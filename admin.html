@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Healthcare Management System</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <script>
+        // Logic to dynamically set the background image
+        const imageUrl = 'background.jpg'; // Replace with your image path
+        document.body.style.backgroundImage = `url(${imageUrl})`;
+    </script>
+    <div class="login-container">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <p id="message"></p> <!-- Success message will appear here -->
+    </div>
+
+    <script>
+        // JavaScript to handle login and show success message
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();  // Prevent form submission
+
+            // Get the entered username and password
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Check if the entered credentials are correct
+            if (username === 'demo-hmsh' && password === 'hospital') {
+                // If credentials are correct, show success message in a popup
+                alert('Successfully logged in as Admin!');
+
+                window.location.href='dashboard1.html'
+            } else {
+                // If credentials are incorrect, show error message
+                alert('Invalid username or password!');
+            }
+        });
+    </script>
+</body>
+</html>

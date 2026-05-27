@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin EMR Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        form {
+            width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        input[type="text"], input[type="date"], textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Admin EMR Management</h2>
+
+    <!-- Add/Edit Patient Record Form -->
+    <h3>Add or Edit Patient Record</h3>
+    <form id="patientForm">
+        <label for="patient_name">Patient Name:</label>
+        <input type="text" id="patient_name" name="patient_name" required><br>
+
+        <label for="patient_id">Patient ID:</label>
+        <input type="text" id="patient_id" name="patient_id" required><br>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required><br>
+
+        <label for="medical_history">Medical History:</label>
+        <textarea id="medical_history" name="medical_history" rows="4" required></textarea><br>
+
+        <label for="diagnosis">Diagnosis:</label>
+        <textarea id="diagnosis" name="diagnosis" rows="4" required></textarea><br>
+
+        <label for="prescriptions">Prescriptions:</label>
+        <textarea id="prescriptions" name="prescriptions" rows="4" required></textarea><br>
+
+        <button type="button" class="button" onclick="addPatient()">Add Patient Record</button>
+    </form>
+
+    <!-- Patient Records Table -->
+    <h3>Patient Records</h3>
+    <table id="patientTable">
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Patient ID</th>
+                <th>Date of Birth</th>
+                <th>Medical History</th>
+                <th>Diagnosis</th>
+                <th>Prescriptions</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data will be dynamically added here -->
+        </tbody>
+    </table>
+
+    <script>
+        // Sample data for patient records (could be fetched from a database)
+        const patients = [];
+
+        // Function to add a new patient record
+        function addPatient() {
+            const patientName = document.getElementById('patient_name').value;
+            const patientId = document.getElementById('patient_id').value;
+            const dob = document.getElementById('dob').value;
+            const medicalHistory = document.getElementById('medical_history').value;
+            const diagnosis = document.getElementById('diagnosis').value;
+            const prescriptions = document.getElementById('prescriptions').value;
+
+            // Create a new patient object
+            const newPatient = {
+                patientName,
+                patientId,
+                dob,
+                medicalHistory,
+                diagnosis,
+                prescriptions
+            };
+
+            // Add the new patient to the patients array
+            patients.push(newPatient);
+
+            // Update the patient records table
+            updatePatientTable();
+
+            // Reset the form
+            document.getElementById('patientForm').reset();
+        }
+
+        // Function to update the patient records table
+        function updatePatientTable() {
+            const tableBody = document.getElementById('patientTable').getElementsByTagName('tbody')[0];
+            tableBody.innerHTML = ''; // Clear the table before updating
+
+            // Loop through the patients array and add each patient to the table
+            patients.forEach((patient, index) => {
+                const row = tableBody.insertRow();
+                row.insertCell(0).textContent = patient.patientName;
+                row.insertCell(1).textContent = patient.patientId;
+                row.insertCell(2).textContent = patient.dob;
+                row.insertCell(3).textContent = patient.medicalHistory;
+                row.insertCell(4).textContent = patient.diagnosis;
+                row.insertCell(5).textContent = patient.prescriptions;
+
+                // Add edit and delete buttons in the Action column
+                const actionCell = row.insertCell(6);
+                actionCell.innerHTML = `
+                    <button class="button" onclick="editPatient(${index})">Edit</button>
+                    <button class="button" onclick="deletePatient(${index})">Delete</button>
+                `;
+            });
+        }
+
+        // Function to edit a patient record (for simplicity, just pre-filling the form)
+        function editPatient(index) {
+            const patient = patients[index];
+            document.getElementById('patient_name').value = patient.patientName;
+            document.getElementById('patient_id').value = patient.patientId;
+            document.getElementById('dob').value = patient.dob;
+            document.getElementById('medical_history').value = patient.medicalHistory;
+            document.getElementById('diagnosis').value = patient.diagnosis;
+            document.getElementById('prescriptions').value = patient.prescriptions;
+        }
+
+        // Function to delete a patient record
+        function deletePatient(index) {
+            // Remove the patient from the patients array
+            patients.splice(index, 1);
+
+            // Update the table after deletion
+            updatePatientTable();
+        }
+
+        // Initial population of patient table (for demo purposes)
+        updatePatientTable();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styled Patient Records</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        td {
+            color: #555;
+            font-size: 14px;
+        }
+        .contact {
+            color: #007BFF;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Patient Records</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Diagnosis</th>
+                <th>Contact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>John Doe</td>
+                <td>45</td>
+                <td>Male</td>
+                <td>Diabetes</td>
+                <td class="contact">123-456-7890</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Jane Smith</td>
+                <td>34</td>
+                <td>Female</td>
+                <td>Hypertension</td>
+                <td class="contact">987-654-3210</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Robert Brown</td>
+                <td>50</td>
+                <td>Male</td>
+                <td>Asthma</td>
+                <td class="contact">555-678-1234</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Emily Davis</td>
+                <td>28</td>
+                <td>Female</td>
+                <td>Flu</td>
+                <td class="contact">444-222-8888</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Michael Johnson</td>
+                <td>60</td>
+                <td>Male</td>
+                <td>Arthritis</td>
+                <td class="contact">333-777-6666</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Linda Wilson</td>
+                <td>40</td>
+                <td>Female</td>
+                <td>Back Pain</td>
+                <td class="contact">222-999-5555</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

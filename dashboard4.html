@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style1.css">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="profile">
+            <h3>Hello, Receptionist</h3>
+            <p>Online</p>
+        </div>
+        <ul>
+            <li><a href="#" id="doctorsLink">doctors</a></li>
+            <button onclick="window.location.href='doctor_table.html'"></button>
+            <li><a href="#" id="appointmentsLink">patient_appointments</a></li>
+            <li><a href="#" id="emergencyLink">emergency_cases</a></li>
+            <button onclick="window.location.href='emergency.html'"></button>
+            <li><a href="#">Logout</a></li>
+            <button onclick="window.location.href='logout.html'"></button>
+
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard</h1>
+        </div>
+        <div class="content" id="dashboard-content">
+            <div class="card">Today's Stats</div>
+            <div class="card">New Patients</div>
+            <div class="card">Visited Patients</div>
+        </div>
+    </div>
+
+    <script>
+        // Function to fetch and display data from the server
+        function loadData(section) {
+            fetch(`/${section}`)
+                .then(response => response.json())
+                .then(data => {
+                    const content = document.getElementById('dashboard-content');
+                    content.innerHTML = ''; // Clear existing content
+
+                    // Check if we have data
+                    if (data.length > 0) {
+                        const table = document.createElement('table');
+                        table.innerHTML = `
+                            <thead>
+                                <tr>
+                                    ${Object.keys(data[0]).map(key => `<th>${key}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.map(row => `
+                                    <tr>
+                                        ${Object.values(row).map(value => `<td>${value}</td>`).join('')}
+                                    </tr>`).join('')}
+                            </tbody>
+                        `;
+                        content.appendChild(table);
+                    } else {
+                        content.innerHTML = '<p>No data available.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+
+        // Event listeners for each section
+        document.getElementById('doctorsLink').addEventListener('click', () => loadData('doctors'));
+        document.getElementById('appointmentsLink').addEventListener('click', () => loadData('patient_appointments'));
+        document.getElementById('emergencyLink').addEventListener('click', () => loadData('emergency_cases'));
+    </script>
+    
+</body>
+</html>

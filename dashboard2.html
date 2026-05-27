@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style1.css">
+    <style>
+        /* Styling the table for better appearance */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="profile">
+            <h3>Hello, Doctor</h3>
+            <p>Online</p>
+        </div>
+        <ul>
+            <li><a href="#" data-section="patient_management">patient_management</a></li>
+            <li><a href="#" data-section="patient_appointments">patient_appointments</a></li>
+            <li><a href="#" data-section="billing">billing</a></li>
+            <li><a href="#" data-section="report_generation">reports_generation</a></li>
+            <li><a href="#" data-section="profile_settings">profile_settings</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard</h1>
+        </div>
+        <div class="content" id="dashboard-content">
+            <div class="card">Today's Stats</div>
+            <div class="card">New Patients</div>
+            <div class="card">Visited Patients</div>
+        </div>
+    </div>
+    <script>
+        // Select all sidebar links
+        const sidebarLinks = document.querySelectorAll('.sidebar ul li a');
+
+        // Function to update the content section
+        function loadContent(section) {
+            const content = document.getElementById('dashboard-content');
+            content.innerHTML = `<div class="loading">Loading ${section}...</div>`; // Show loading message
+
+            // Fetch the data from the respective section
+            fetch(`/${section}`)
+                .then(response => response.json())
+                .then(data => {
+                    content.innerHTML = ''; // Clear loading message
+
+                    // Dynamically generate a styled table for the data
+                    if (data.success) {
+                        const table = document.createElement('table');
+                        table.innerHTML = `
+                            <thead>
+                                <tr>
+                                    ${Object.keys(data.data[0]).map(key => `<th>${key}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.data.map(row => `
+                                    <tr>
+                                        ${Object.values(row).map(value => `<td>${value}</td>`).join('')}
+                                    </tr>`).join('')}
+                            </tbody>
+                        `;
+                        content.appendChild(table);
+                    } else {
+                        content.innerHTML = `<p>Error loading ${section}: ${data.message}</p>`;
+                    }
+                })
+                .catch(error => {
+                    content.innerHTML = `<p>Failed to load ${section}: ${error.message}</p>`;
+                });
+        }
+
+        // Add click event listeners to each sidebar link
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const section = link.getAttribute('data-section'); // Get the section name
+                loadContent(section);
+            });
+        });
+    </script>
+     <script src="script.js">
+    </script>
+         <script src="sample.js"></script>
+
+
+</body>
+</html>
